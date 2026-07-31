@@ -1,0 +1,116 @@
+<div class="container">
+
+  <div class="card shadow mb-5">
+
+    <div class="card-body">
+
+      <div class="row">
+
+        <div class="col-md-3 text-center">
+
+          <% if @user.avatar.attached? %>
+
+            <%= image_tag @user.avatar,
+                  class: "rounded-circle border shadow",
+                  width: 180,
+                  height: 180 %>
+
+          <% else %>
+
+            <%= image_tag "https://ui-avatars.com/api/?name=User&background=random",
+                  class: "rounded-circle border shadow",
+                  width: 180,
+                  height: 180 %>
+
+          <% end %>
+
+        </div>
+
+        <div class="col-md-9">
+
+          <h2>
+
+            <%= @user.name %>
+
+          </h2>
+
+          <p class="text-muted">
+
+            <%= @user.email %>
+
+          </p>
+
+          <p>
+
+            <%= @user.bio %>
+
+          </p>
+
+          <div class="row text-center mt-4">
+
+            <div class="col">
+
+              <h4>
+
+                <%= @posts.count %>
+
+              </h4>
+
+              <p>Posts</p>
+
+            </div>
+
+            <div class="col">
+
+              <h4>
+
+                <%= @total_likes %>
+
+              </h4>
+
+              <p>Total Likes</p>
+
+            </div>
+
+            <div class="col">
+           
+              <% if current_user == @user %>
+                <%= link_to "Edit Profile",
+                      edit_profile_path(@user),
+                      class: "btn btn-warning" %>
+              <% end %>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <h3 class="mb-4">
+
+    My Posts
+
+  </h3>
+
+  <div class="row">
+
+    <% @posts.each do |post| %>
+
+      <div class="col-md-4">
+
+        <%= render "posts/post",
+              post: post %>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>

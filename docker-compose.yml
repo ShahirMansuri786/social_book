@@ -1,0 +1,50 @@
+# version: "3.9"
+
+# services:
+#   web:
+#     build: .
+
+#     ports:
+#       - "3000:3000"
+
+#     volumes:
+#       - .:/app
+
+#     stdin_open: true
+#     tty: true
+
+#     command: bundle exec rails server -b 0.0.0.0
+
+services:
+  db:
+    image: postgres:16
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: social_book_development
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+
+    command: bundle exec rails server -b 0.0.0.0
+
+    volumes:
+      - .:/app
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - db
+
+    environment:
+      DB_HOST: db
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+
+volumes:
+  postgres_data:

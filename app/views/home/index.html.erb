@@ -1,0 +1,157 @@
+<div class="row">
+
+  <!-- LEFT SIDE -->
+
+  <div class="col-lg-8">
+
+    <% @posts.each do |post| %>
+
+      <div class="card shadow-sm mb-4 border-0">
+
+        <div class="card-header bg-white">
+
+          <div class="d-flex align-items-center">
+
+            <%= profile_avatar(post.user) %>
+
+            <div class="ms-3">
+
+              <h6 class="mb-0 fw-bold">
+
+                <%= post.user.name %>
+
+              </h6>
+
+              <small class="text-muted">
+
+                <%= time_ago_in_words(post.created_at) %> ago
+
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <%= post_image(post) %>
+
+        <div class="card-body">
+
+          <p>
+
+            <strong>
+
+              <%= post.user.name %>
+
+            </strong>
+
+            <%= post.caption %>
+
+          </p>
+
+          <div class="d-flex justify-content-between">
+
+            <div>
+              <%= button_to "❤️ #{post.likes.count}",
+                                  post_likes_path(post),
+                                  method: :post,
+                                  class: "btn btn-primary btn-sm" %>
+            </div>
+
+            <div>
+              <%= link_to "💬 #{post.comments.count}",
+                post_path(post),
+                class: "btn btn-primary btn-sm" %>
+            </div>
+
+          </div>
+
+          <hr>
+
+          
+
+        </div>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+
+  <div class="col-lg-4">
+
+    <!-- Current User -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-body">
+
+        <div class="d-flex align-items-center">
+
+          <%= profile_avatar(current_user,70) %>
+
+          <div class="ms-3">
+
+            <h5>
+
+              <%= current_user.name %>
+
+            </h5>
+
+            <small>
+
+              <%= current_user.email %>
+
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Recent Users -->
+
+    <div class="card shadow-sm mb-4">
+
+      <div class="card-header">
+
+        Recent Users
+
+      </div>
+
+      <ul class="list-group list-group-flush">
+
+        <% @recent_users.each do |user| %>
+
+          <li class="list-group-item">
+
+            <div class="d-flex align-items-center">
+
+              <%= link_to profile_path(user) do %>
+                <%= profile_avatar(user, 40) %>
+              <% end %>
+
+              <div class="ms-3">
+
+                <%= user.name %>
+
+              </div>
+
+            </div>
+
+          </li>
+
+        <% end %>
+
+      </ul>
+
+    </div>
+  </div>
+
+</div>

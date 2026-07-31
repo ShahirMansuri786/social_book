@@ -1,0 +1,89 @@
+<div class="row justify-content-center">
+
+  <div class="col-md-8">
+
+    <div class="card shadow">
+
+      <div class="card-header bg-primary text-white">
+
+        <h3>Edit Profile</h3>
+
+      </div>
+
+      <div class="card-body">
+
+        <%= form_with(model: @user,
+                      url: profile_path(@user),
+                      local: true,
+                      html: { multipart: true }) do |f| %>
+
+          <% if @user.errors.any? %>
+
+            <div class="alert alert-danger">
+
+              <ul>
+
+                <% @user.errors.full_messages.each do |message| %>
+
+                  <li><%= message %></li>
+
+                <% end %>
+
+              </ul>
+
+            </div>
+
+          <% end %>
+
+          <div class="mb-3">
+
+            <%= f.label :name %>
+
+            <%= f.text_field :name,
+                  class: "form-control" %>
+
+          </div>
+
+          <div class="mb-3">
+
+            <%= f.label :bio %>
+
+            <%= f.text_area :bio,
+                  rows: 4,
+                  class: "form-control" %>
+
+          </div>
+
+          <div class="mb-3">
+
+            <%= f.label :avatar %>
+
+            <%= f.file_field :avatar,
+                  class: "form-control" %>
+
+          </div>
+
+          <% if @user.avatar.attached? %>
+
+            <div class="mb-3">
+
+              <%= image_tag @user.avatar,
+                    width: 180,
+                    class: "rounded shadow" %>
+
+            </div>
+
+          <% end %>
+
+          <%= f.submit "Update Profile",
+                class: "btn btn-success" %>
+
+        <% end %>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

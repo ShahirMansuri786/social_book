@@ -1,0 +1,59 @@
+<%= form_with(model: post, local: true, html: { multipart: true }) do |f| %>
+
+  <% if post.errors.any? %>
+
+    <div class="alert alert-danger">
+
+      <h5>
+        <%= pluralize(post.errors.count, "error") %> prohibited this post from being saved.
+      </h5>
+
+      <ul>
+
+        <% post.errors.full_messages.each do |message| %>
+
+          <li><%= message %></li>
+
+        <% end %>
+
+      </ul>
+
+    </div>
+
+  <% end %>
+
+  <div class="mb-3">
+
+    <%= f.label :caption, class: "form-label fw-bold" %>
+
+    <%= f.text_area :caption,
+          rows: 4,
+          class: "form-control",
+          placeholder: "What's on your mind?" %>
+
+  </div>
+
+  <div class="mb-3">
+
+    <%= f.label :image, class: "form-label fw-bold" %>
+
+    <%= f.file_field :image,
+          class: "form-control" %>
+
+  </div>
+
+  <% if post.image.attached? %>
+
+    <div class="mb-3">
+
+      <%= image_tag post.image,
+            class: "img-fluid rounded shadow",
+            width: 300 %>
+
+    </div>
+
+  <% end %>
+
+  <%= f.submit class: "btn btn-primary" %>
+
+<% end %>

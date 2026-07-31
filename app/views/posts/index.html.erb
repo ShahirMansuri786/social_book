@@ -1,0 +1,15 @@
+<div class="d-flex justify-content-between mb-4">
+
+  <h2>All Posts</h2>
+
+  <%= link_to "Create Post",
+        new_post_path,
+        class: "btn btn-success" %>
+
+</div>
+
+<% @posts.each do |post| %>
+
+  <%= render "post", post: post %>
+
+<% end %>

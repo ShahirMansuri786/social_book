@@ -1,0 +1,39 @@
+<div class="card mt-4 shadow-sm">
+
+  <div class="card-header">
+
+    <h4>Comments</h4>
+
+  </div>
+
+  <div class="card-body">
+
+    <%= render "comments/form",
+          post: @post,
+          comment: @comment %>
+
+    <hr>
+
+    <% if @comments.any? %>
+
+      <% @comments.each do |comment| %>
+
+        <%= render "comments/comment",
+              comment: comment,
+              post: @post %>
+
+      <% end %>
+
+    <% else %>
+
+      <p class="text-muted">
+
+        No comments yet.
+
+      </p>
+
+    <% end %>
+
+  </div>
+
+</div>
